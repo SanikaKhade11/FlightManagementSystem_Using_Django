@@ -1,0 +1,76 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="bookNow-container">
+
+    <h1>Flight Booking</h1>
+
+    <div class="flight-details">
+
+        <h2>Flight Details</h2>
+
+        <label>Flight Company</label>
+        <input type="text" value="{{ data.flight_name }}" readonly>
+
+        <label>Flight Name</label>
+        <input type="text" value="{{ data.flight_name }}" readonly>
+
+        <label>Flight Number</label>
+        <input type="text" value="{{ data.flight_number }}" readonly>
+
+        <label>From</label>
+        <input type="text" value="{{ data.source }}" readonly>
+
+        <label>To</label>
+        <input type="text" value="{{ data.destination }}" readonly>
+
+        <label>Departure Time</label>
+        <input type="text" value="{{ data.departure_time }}" readonly>
+
+        <label>Flight Date</label>
+        <input type="text" value="{{ data.date }}" readonly>
+
+        <label>Ticket Price</label>
+        <input type="text" value="₹{{ data.price }}" readonly>
+
+    </div>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h2>Passenger Details</h2>
+
+        <label>Your Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" required>
+
+        <label>Aadhar Number</label>
+        <input type="text" name="aadhar" required>
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Seat Class</label>
+        <input type="text" name="seat_class" required>
+
+        <label>Seat Number</label>
+        <input type="text" name="seat_number" required>
+
+        <button type="submit">
+            Confirm Booking
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

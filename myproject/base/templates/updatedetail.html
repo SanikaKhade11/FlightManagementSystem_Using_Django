@@ -1,0 +1,41 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content %}
+
+<div class="bookNow-container">
+
+    <h1>Update Booking</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ data.name }}">
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ data.email }}">
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ data.phone }}">
+
+        <label>Aadhar</label>
+        <input type="text" name="aadhar" value="{{ data.aadhar }}">
+
+        <label>Age</label>
+        <input type="number" name="age" value="{{ data.age }}">
+
+        <label>Seat Class</label>
+        <input type="text" name="seat_class" value="{{ data.seat_class }}">
+
+        <label>Seat Number</label>
+        <input type="text" name="seat_number" value="{{ data.seat_number }}">
+
+        <button type="submit">
+            Update Booking
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

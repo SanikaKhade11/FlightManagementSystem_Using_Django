@@ -1,0 +1,82 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block content %}
+<h1>Homepage</h1>
+<div class="home-container">
+
+    <!-- Search Section -->
+    <div class="search-box">
+        <form method="GET">
+            <div class="search-row">
+
+                <div class="input-group">
+                    <label>From</label>
+                    <input type="text" name="source" placeholder="Enter Departure City">
+                </div>
+
+                <div class="input-group">
+                    <label>To</label>
+                    <input type="text" name="destination" placeholder="Enter Destination City">
+                </div>
+
+            </div>
+            <button type="submit" class="search-btn">
+                Search Flights
+            </button>
+        </form>
+    </div>
+<br>
+    <hr>
+
+    <h1 class="title">Available Flights</h1>
+
+    <!-- Flight Cards -->
+    {% for flight in flights %}
+
+    <div class="flight-card">
+
+        <div class="left">
+
+            <h3>{{ flight.flight_name }}</h3>
+
+            <p>
+                {{ flight.flight_name }} |
+                Flight No: {{ flight.flight_number  }}
+            </p>
+
+            <p><strong>From:</strong> {{ flight.source }}</p>
+
+            <p><strong>To:</strong> {{ flight.destination }}</p>
+
+        </div>
+
+        <div class="right">
+
+            <p>
+                <strong>Departure:</strong>
+                {{ flight.departure_time }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ flight.date }}
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+                ₹{{ flight.price }}
+            </p>
+
+            <a href="{% url 'bookNow' flight.id %}" class="book-btn">
+                Book Now
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

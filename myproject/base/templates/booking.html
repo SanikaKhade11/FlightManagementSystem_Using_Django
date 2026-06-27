@@ -1,0 +1,103 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'booking.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="booking-container">
+
+    <h1>Bookings</h1>
+
+    {% for i in data %}
+
+    <div class="booking-card">
+
+        <!-- Passenger Details -->
+        <div class="booking-left">
+
+            <h3>Name : {{ i.name }}</h3>
+
+            <p><strong>Adhaar:</strong> {{ i.aadhar }}</p>
+
+            <p><strong>Age:</strong> {{ i.age }}</p>
+
+            <p><strong>Seat Class:</strong> {{ i.seat_class }}</p>
+
+            <p><strong>Seat Number:</strong> {{ i.seat_number }}</p>
+
+        </div>
+
+        <!-- Flight Details -->
+        <div class="booking-center">
+
+            <h2>{{ i.flight.flight_name }}</h2>
+
+            <p>
+                Flight No:
+                {{ i.flight.flight_number }}
+            </p>
+
+            <p>
+                <strong>From:</strong>
+                {{ i.flight.source }}
+            </p>
+
+            <p>
+                <strong>To:</strong>
+                {{ i.flight.destination }}
+            </p>
+
+            <p>
+                Email :
+                {{ i.email }}
+            </p>
+
+            <a href="{% url 'updateDetail' i.id %}" class="update-btn">
+                Update Details
+            </a>
+
+        </div>
+
+        <!-- Other Details -->
+        <div class="booking-right">
+
+            <p>
+                <strong>Phone No:</strong>
+                {{ i.phone }}
+            </p>
+
+            <p>
+                <strong>Departure:</strong>
+                {{ i.flight.departure_time }}
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                {{ i.flight.date }}
+            </p>
+
+            <p>
+                <strong>Price:</strong>
+                ₹{{ i.flight.price }}
+            </p>
+
+            <a href="" class="cancel-btn">
+                Cancel Booking
+            </a>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <h2>No Bookings Found</h2>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

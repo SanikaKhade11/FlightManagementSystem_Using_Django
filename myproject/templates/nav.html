@@ -1,0 +1,20 @@
+<nav>
+    <div class="nav-logo">
+        <a href="">QuickSky Flights</a>
+    </div>
+    <div class="nav-link">
+         {% if request.user.is_authenticated %}
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'booking' %}">Booking</a>
+        <a href="{% url 'history' %}">History</a>
+        <a href="{% url 'profile' %}">Profile</a>
+        <a href="{% url 'logout_' %}">Logout</a>
+        <a href="{% url 'support' %}">Support</a>
+        <a href="{% url 'about' %}">About</a>
+         {% else %}
+          <a href="{% url 'login_' %}">LOGIN</a>
+          <a href="{% url 'support' %}">Support</a>
+        <a href="{% url 'about' %}">About</a>
+        {% endif %}
+    </div>
+</nav>
